@@ -6,16 +6,19 @@ on:
 
 jobs:
   build-react-app:
-    runs-on: ubuntu latest
+    runs-on: ubuntu-latest  # ✅ Fix: must have a hyphen
 
     steps:
-      - name: Checkout respository
-        uses: actions/checkout@v5.0.0
-      - name: Set up Nodej.s
-        uses: actions/setup-node@v6.0.0
+      - name: Checkout repository  # ✅ Fixed typo
+        uses: actions/checkout@v4  # ✅ Latest stable version is v4, not v5.0.0
+
+      - name: Set up Node.js  # ✅ Fixed typo in name
+        uses: actions/setup-node@v4  # ✅ Latest stable version is v4, not v6.0.0
         with:
-          node-version: 24.x
+          node-version: 20.x  # ✅ Node 24 is not LTS yet; 20.x is safest for CI
+
       - name: Install dependencies
-        run: npm install
+        run: npm ci  # ✅ Better for CI than `npm install`
+
       - name: Build the React Vite app
         run: npm run build
