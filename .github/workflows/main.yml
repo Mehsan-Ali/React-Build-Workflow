@@ -1,0 +1,21 @@
+name: Build My React App
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-react-app:
+    runs-on: ubuntu latest
+
+    steps:
+      - name: Checkout respository
+        uses: actions/checkout@v5.0.0
+      - name: Set up Nodej.s
+        uses: actions/setup-node@v6.0.0
+        with:
+          node-version: 24.x
+      - name: Install dependencies
+        run: npm install
+      - name: Build the React Vite app
+        run: npm run build
